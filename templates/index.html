@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeteoChat - Kenya Weather Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        <circle cx="12" cy="12" r="4"/>
+                    </svg>
+                    <span class="logo-text">MeteoChat</span>
+                </div>
+                <p class="tagline">Kenya Weather Assistant</p>
+            </div>
+            <a href="https://meteo.go.ke" target="_blank" rel="noopener" class="official-link">
+                Official: meteo.go.ke
+            </a>
+        </header>
+
+        <main class="chat-container">
+            <div class="messages" id="messages" role="log" aria-live="polite">
+                <!-- Messages will be inserted here -->
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator" hidden>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </main>
+
+        <form class="input-form" id="chatForm" aria-label="Chat input">
+            <div class="input-wrapper">
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Ask about weather in Nairobi, Mombasa, Kisumu..."
+                    autocomplete="off"
+                    aria-label="Your message"
+                    required
+                >
+                <button type="submit" id="sendButton" aria-label="Send message">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+            <p class="hint">Press Enter to send • Type "help" for commands</p>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
